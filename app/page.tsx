@@ -543,13 +543,13 @@ export default function Home() {
             </button>
           </div>
 
-          <div className="workspace">
+          <button type="button" className="workspace" onClick={() => goTo("Overview")}>
             <div className="workspace-avatar">{initial}</div>
             <div className="workspace-info">
               <strong>Personal Space</strong>
               <span>Free workspace</span>
             </div>
-          </div>
+          </button>
 
           <div className="nav-label">WORKSPACE</div>
           <nav className="navigation">
@@ -592,7 +592,7 @@ export default function Home() {
               <button className="mobile-menu-button" onClick={() => setMobileMenu(true)} aria-label="Open menu">
                 <Menu size={21} />
               </button>
-              <div className="breadcrumb">Workspace <span>/</span> <strong>{activeNav}</strong></div>
+              <div className="breadcrumb"><button type="button" className="breadcrumb-home" onClick={() => goTo("Overview")}>Workspace</button> <span>/</span> <strong>{activeNav}</strong></div>
             </div>
 
             <div className="topbar-actions">

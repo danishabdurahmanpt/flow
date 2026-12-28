@@ -2848,3 +2848,9 @@ button.top-avatar { border: 0; padding: 0; }
 .light-theme .category-tag { background: #edf2f8; color: #475569; }
 .light-theme .cancel-button { color: #475569; }
 .light-theme .data-actions .danger-button { color: #c93540; }
+
+/* Clickable shortcuts back to Overview */
+.breadcrumb-home { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.breadcrumb-home:hover { color: var(--blue-light); }
+button.workspace { width: 100%; color: inherit; text-align: left; cursor: pointer; }
+button.workspace:hover { border-color: var(--blue); }
