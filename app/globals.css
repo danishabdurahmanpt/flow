@@ -2854,3 +2854,101 @@ button.top-avatar { border: 0; padding: 0; }
 .breadcrumb-home:hover { color: var(--blue-light); }
 button.workspace { width: 100%; color: inherit; text-align: left; cursor: pointer; }
 button.workspace:hover { border-color: var(--blue); }
+
+/* Headings that had no styling (all screen sizes) */
+.notes-header h2, .goals-header h2 { margin: 8px 0; font-size: 30px; font-weight: 750; }
+.notes-header h2 span, .goals-header h2 span { color: var(--blue); }
+.notes-header p, .goals-header p { color: var(--muted); font-size: 14px; }
+.goal-card-top { display: flex; justify-content: space-between; align-items: center; }
+.goal-card h3 { margin-top: 14px; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+
+/* =====================================
+   PHONES
+===================================== */
+.tabbar { display: none; }
+
+@media (max-width: 800px) {
+  .app-shell { min-height: 100dvh; }
+  .sidebar { overscroll-behavior: contain; }
+  .topbar { position: sticky; top: 0; z-index: 16; }
+
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 15;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .tabbar button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 52px; padding: 0; border: 0; border-radius: 10px;
+    background: none; color: var(--muted); font-size: 11px;
+  }
+  .light-theme .tabbar button { color: var(--muted); }
+  .tabbar button.active, .light-theme .tabbar button.active { color: var(--blue-light); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+  .dashboard-content { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .app-shell input:not([type="checkbox"]):not([type="range"]), .app-shell select, .app-shell textarea { font-size: 16px; }
+
+  /* Comfortable tap targets */
+  .app-shell { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .icon-button, .mobile-menu-button, .mobile-close, .top-avatar { min-width: 42px; min-height: 42px; }
+  .task-more, .goal-delete { min-width: 40px; min-height: 40px; display: grid; place-items: center; padding: 0; }
+  .task-more { opacity: 1; }
+  .task-check { position: relative; }
+  .task-check::after, .habit-check::after { content: ""; position: absolute; inset: -10px; }
+  .habit-check { position: relative; }
+  .primary-button, .cancel-button, .mytasks-filter, .settings-nav-item, .calendar-navigation button { min-height: 44px; }
+  .text-button, .add-task-button, .breadcrumb-home, .note-edit-button { min-height: 40px; }
+  .goal-slider { height: 36px; }
+
+  /* Readable text */
+  .task-details strong, .agenda-task .task-details strong { font-size: 14px; }
+  .task-details span, .agenda-task .task-details span { font-size: 12px; flex-wrap: wrap; }
+  .stat-top, .stat-foot, .panel-header p, .welcome-row p, .footer, .working-hours, .agenda-footer, .calendar-legend { font-size: 12px; }
+}
+
+@media (max-width: 560px) {
+  .dashboard-content { padding: 18px 14px calc(84px + env(safe-area-inset-bottom)); }
+  .welcome-row { margin-bottom: 18px; gap: 14px; }
+  .welcome-row > .primary-button, .mytasks-header > .primary-button, .goals-header > .primary-button,
+  .notes-header > .primary-button, .habits-header > .primary-button { width: 100%; }
+  .goals-header > div, .notes-header > div, .habits-header > div { width: 100%; }
+  .mytasks-header > div { width: 100%; }
+  .mytasks-header h2, .notes-header h2, .goals-header h2, .habits-header h1, .settings-header h1 { font-size: 26px; margin: 4px 0; }
+  .mytasks-page, .goals-page, .notes-page, .habits-page, .settings-page { gap: 16px; }
+
+  .goals-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .goal-stat { padding: 13px; font-size: 12px; }
+  .goal-stat strong { font-size: 22px; margin-top: 6px; }
+  .note-card { min-height: 0; }
+
+  .mytasks-panel { padding: 12px; }
+  .mytasks-filter { flex: 1; justify-content: center; padding: 9px 6px; }
+  .mytasks-list .task-row { padding: 12px 0; }
+  .compact-calendar-grid { gap: 3px; }
+  .compact-calendar-day { min-height: 46px; }
+
+  /* Settings tabs become one swipeable row */
+  .settings-sidebar { display: flex; flex-direction: row; overflow-x: auto; padding: 6px; }
+  .settings-nav-item { flex: 0 0 auto; }
+  .data-actions > * { width: 100%; justify-content: center; }
+
+  /* Dialogs slide up from the bottom, within thumb reach */
+  .modal-backdrop { align-items: end; padding: 0; }
+  .task-modal { max-width: none; border-radius: 20px 20px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); }
+  .modal-actions > button { flex: 1; justify-content: center; }
+}
+.goal-deadline { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 560px) {
+  .topbar { padding: 0 10px; gap: 6px; }
+  .topbar-left { gap: 4px; min-width: 0; }
+  .topbar-actions { gap: 6px; }
+  .breadcrumb { white-space: nowrap; }
+  .breadcrumb span { padding: 0 4px; }
+  .search-box:focus-within { position: absolute; left: 10px; right: 10px; width: auto; z-index: 2; background: var(--surface); }
+}

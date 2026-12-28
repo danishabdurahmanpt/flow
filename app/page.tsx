@@ -1135,6 +1135,17 @@ export default function Home() {
           </div>
         </section>
 
+        {/* BOTTOM TABS (phones only) */}
+        <nav className="tabbar" aria-label="Pages" inert={needsName}>
+          {navigation.map(({ name: label, icon: Icon }) => (
+            <button key={label} className={activeNav === label ? "active" : ""} aria-current={activeNav === label ? "page" : undefined}
+              onClick={() => { goTo(label); window.scrollTo(0, 0); }}>
+              <Icon size={20} />
+              <span>{label.replace("My ", "")}</span>
+            </button>
+          ))}
+        </nav>
+
         {needsName && (
           <div className="modal-backdrop">
             <motion.div className="task-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title" {...fadeIn}>
